@@ -255,6 +255,14 @@ footer .soc svg{width:20px;height:20px}
       <div class="links"><a href="https://github.com/agcodin/lucid" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
+    <article class="card feature" data-cat="systems ai">
+      <span class="status">PYTHON · 6-DOF GUIDANCE</span>
+      <h3>Starship Catch</h3>
+      <p>A six-degree-of-freedom simulation of a Super Heavy booster flying back to the launch site and being caught by the tower, plus Starship's entry, belly flop and landing. Nothing in the trajectory is scripted. Convex powered-descent guidance solves for the thrust it wants, using lossless convexification so the real non-convex throttle limits still hold, and the vehicle only ever sees what a navigation filter hands it, through actuators that lag, in air that moves. There is a live browser viewer with six cameras and a Blender renderer that builds the scene procedurally from a flight log.</p>
+      <div class="tags"><span>Python</span><span>Convex optimization</span><span>SOCP</span><span>Navigation filters</span><span>three.js</span><span>Blender</span></div>
+      <div class="links"><a href="https://github.com/agcodin/starship-catch" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+
     <article class="card feature" data-cat="ai">
       <span class="status live">LIVE IN YOUR BROWSER</span>
       <h3>RB21 Self-Learning Driver</h3>
@@ -273,12 +281,34 @@ footer .soc svg{width:20px;height:20px}
       <div class="links"><a href="https://agcodin.github.io/chesslm/" target="_blank" rel="noopener">View project site ↗</a><a href="https://github.com/agcodin/chesslm" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
+    <article class="card feature" data-cat="ai">
+      <span class="status">REINFORCEMENT LEARNING</span>
+      <h3>PolyTrack Driver</h3>
+      <p>A reinforcement learning agent that drives the racing game PolyTrack against the game's own physics, not a copy of it. The shipped WebAssembly module runs headless in Node through its C ABI, so the agent trains on the same 1 kHz simulation, the same car and the same five buttons a human gets, which leaves no gap between training and the real game. Every lap it claims is replayed through PolyTrack's own anti-cheat checker, and a lap deliberately claimed 50 ms fast gets rejected.</p>
+      <div class="stats"><div><b>74%</b><small>finish rate on 100 unseen track layouts</small></div><div><b>13.25&nbsp;s</b><small>mean lap, against 13.74 s for a single-track policy</small></div><div><b>120M</b><small>training steps on procedurally generated tracks</small></div></div>
+      <div class="tags"><span>Python</span><span>PPO</span><span>WebAssembly</span><span>Node</span></div>
+    </article>
+
     <article class="card feature" data-cat="apple ai">
       <span class="status live">macOS APP · FREE DOWNLOAD</span>
       <h3>Notchwise</h3>
       <p>Turns the MacBook notch into an AI assistant. Hover or hit a hotkey and ask about whatever is on screen, drop in files or a screenshot region, or just talk. It runs local models through Ollama or cloud providers, and redacts sensitive text before anything leaves your Mac. Between questions, the notch doubles as a live panel: now-playing music with a glow that pulses to the beat (detected from the bass in real time), timers, calendar and system stats.</p>
       <div class="tags"><span>Swift</span><span>SwiftUI</span><span>Ollama</span><span>Speech</span><span>Screen capture</span><span>Sparkle updates</span></div>
       <div class="links"><a href="https://agcodin.github.io/notchwise/" target="_blank" rel="noopener">Download on the website ↗</a><a href="https://github.com/agcodin/notchwise" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+
+    <article class="card feature" data-cat="web">
+      <span class="status">BROWSER FLIGHT SIMULATOR</span>
+      <h3>FlightSim</h3>
+      <p>A flight simulator that runs in a browser tab. JSBSim handles the physics as WebAssembly at a fixed 120 Hz and CesiumJS draws the globe with real terrain and satellite imagery, so you can fly a 777-300ER, a 737-800, an A320 or a Cessna 172 out of any runway or gate in the world. Each aircraft has a working 3D flight deck whose yoke, pedals, throttles and levers move with the controls, and the airliner displays are drawn live from the flight model. Airport lighting, taxiway signs and 3D buildings are generated from OpenStreetMap and Overture data, with real heights where they exist.</p>
+      <div class="tags"><span>TypeScript</span><span>JSBSim</span><span>WebAssembly</span><span>CesiumJS</span><span>WebGL shaders</span></div>
+    </article>
+
+    <article class="card feature" data-cat="web">
+      <span class="status">GAME · LAN MULTIPLAYER</span>
+      <h3>Infinite Descent</h3>
+      <p>A pen-and-ink first-person shooter set on maps that repeat forever, so each one is an optical illusion you can walk around inside. Every staircase in the first map goes down a floor and arrives back where it started, and the Penrose map sends four flights up around a square and returns you to your own footprints. There are 24 maps, 50 guns across five families, saved loadouts, a pixel skin editor and seven enemy types with a boss every fifth wave. One laptop hosts a party for up to 8 players over the local network.</p>
+      <div class="tags"><span>JavaScript</span><span>WebGL</span><span>Portal rendering</span><span>Multiplayer netcode</span></div>
     </article>
 
     <article class="card feature" data-cat="quant">
