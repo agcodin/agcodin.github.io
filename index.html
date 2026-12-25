@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Aryan Gaur — Purdue Data Science & AI student building fast systems, ML and products.">
 <title>Aryan Gaur</title>
+<link rel="canonical" href="https://agcodin.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aryan Gaur">
+<meta property="og:description" content="Purdue data science and AI student. Flight simulators, trading systems, storage engines and on-device ML.">
+<meta property="og:url" content="https://agcodin.github.io/">
+<meta property="og:image" content="https://agcodin.github.io/media/flightsim-native.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600;700&display=swap">
 <style>
@@ -67,10 +74,12 @@ section{padding-block:48px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .filters button{font:600 13px var(--body);padding:7px 14px;border-radius:999px;border:0;background:#ffffffb3;color:var(--muted);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .card{background:var(--panel);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #231F3A14}
 .card.feature{grid-column:1/-1}
+.media{display:block;margin:-24px -24px 6px;border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:16/9;background:var(--ink)}
+.media img,.media video{display:block;width:100%;height:100%;object-fit:cover}
 .card h3{font:800 23px/1.2 var(--display);margin:0}
 .card p{margin:0}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
@@ -98,7 +107,7 @@ footer .soc svg{width:20px;height:20px}
 @media (max-width:760px){
   .hero,.two{grid-template-columns:1fr}
   .job{grid-template-columns:1fr;gap:4px}
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:minmax(0,1fr)}
   nav{border-radius:24px;padding:4px 6px 4px 18px;flex-wrap:wrap;gap:0}
   nav>span{font-size:15px;color:var(--ink);font-weight:700}
   .menu{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:44px;height:40px;border:0;background:none;cursor:pointer;padding:0}
@@ -195,6 +204,16 @@ footer .soc svg{width:20px;height:20px}
       <div class="links"><a href="https://reporehearsal.com" target="_blank" rel="noopener">Open live demo ↗</a><a href="https://github.com/agcodin/reporehearsal" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
+    <article class="card feature" data-cat="systems">
+      <div class="media"><video src="media/flightsim-native.mp4" poster="media/flightsim-native.jpg" muted loop playsinline preload="none" data-auto aria-label="A 777 landing on San Francisco runway 28L in FlightSim Native"></video></div>
+      <span class="status">C++ · UNREAL ENGINE 5.8 · macOS</span>
+      <h3>FlightSim Native</h3>
+      <p>A desktop flight simulator with four aircraft, working flight decks, air traffic control and an autopilot that lands. JSBSim flies the aircraft and Cesium streams the globe. I generate the aircraft in Blender from published dimensions, and the airports from open data. A script flies 23 test cases without a window, from cold starts to autolands, and checks the results.</p>
+      <div class="stats"><div><b>23/23</b><small>scripted flight tests passed, 24 Dec 2026</small></div><div><b>0.5&nbsp;m</b><small>off the centreline at touchdown in the 777 autoland test</small></div><div><b>33,000+</b><small>lines of C++</small></div></div>
+      <div class="tags"><span>C++</span><span>Unreal Engine</span><span>JSBSim</span><span>Cesium</span><span>Blender Python</span></div>
+      <div class="links"><a href="https://github.com/agcodin/flightsim-native" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+
     <article class="card feature" data-cat="quant">
       <span class="status">LIVE DEMO BELOW · RUNS IN YOUR BROWSER</span>
       <h3>Limit Order Book Engine &amp; RL Market Makers</h3>
@@ -206,20 +225,20 @@ footer .soc svg{width:20px;height:20px}
     <div id="bids"></div>
     <div class="book-btns"><button id="buy">Market buy 40</button><button id="sell">Market sell 40</button></div>
     <div class="tape" id="tape">Price-time priority matching, running in your browser.</div>
+      </div>
       <div class="tags"><span>C++20</span><span>pybind11</span><span>PyTorch</span><span>PPO</span><span>GRU</span></div>
       <div class="links"><a href="https://github.com/agcodin/lob-rl-market-maker" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
-    <article class="card feature" data-cat="systems">
-      <span class="status">C++20 · SIMULATED FLIGHT SOFTWARE</span>
-      <h3>Flight Telemetry</h3>
-      <p>A simulated rocket sends IMU, barometer and GPS packets over a lossy link, and this C++20 receiver parses the byte stream, estimates altitude and vertical velocity with a Kalman filter, and drives a flight-mode state machine from preflight through landing. The parser resyncs after garbage, bad CRCs, truncation, duplicates and reordering. Noise parameters are fitted from simulated flights with a Python script. Everything runs on a simulator, with no real hardware or flight data.</p>
-      <div class="stats"><div><b>67</b><small>test cases, also run under ASan + UBSan</small></div><div><b>100,000</b><small>fuzzed inputs with no crash</small></div><div><b>0.208&nbsp;m</b><small>altitude RMSE on 40 unseen harsh-link flights</small></div></div>
-      <div class="tags"><span>C++20</span><span>Kalman filter</span><span>State machine</span><span>Fuzzing</span><span>CI</span></div>
-      <div class="links"><a href="https://github.com/agcodin/flight-telemetry" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <article class="card" data-cat="systems ai">
+      <span class="status">PYTHON · 6-DOF GUIDANCE</span>
+      <h3>Starship Catch</h3>
+      <p>A six-degree-of-freedom simulation of a Super Heavy booster flying back to the launch site and being caught by the tower, plus Starship's entry, belly flop and landing. Nothing in the trajectory is scripted. Convex powered-descent guidance solves for the thrust it wants, using lossless convexification so the real non-convex throttle limits still hold, and the vehicle only ever sees what a navigation filter hands it, through actuators that lag, in air that moves. There is a live browser viewer with six cameras and a Blender renderer that builds the scene procedurally from a flight log.</p>
+      <div class="tags"><span>Python</span><span>Convex optimization</span><span>SOCP</span><span>Navigation filters</span><span>three.js</span><span>Blender</span></div>
+      <div class="links"><a href="https://github.com/agcodin/starship-catch" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
-    <article class="card feature" data-cat="systems">
+    <article class="card" data-cat="systems">
       <span class="status">RUST · STORAGE ENGINE</span>
       <h3>kvstore-wal</h3>
       <p>A small durable key-value store in Rust. An ordered in-memory index sits over an append-only write-ahead log with length-prefixed, CRC-32 checked records, and recovery stops cleanly at a torn or corrupt record. A soak harness runs the store on a simulated disk with partial writes and power loss. It found a failed write that quietly discarded the acknowledged writes after it, and the writeup explains the bug and the fix.</p>
@@ -228,42 +247,15 @@ footer .soc svg{width:20px;height:20px}
       <div class="links"><a href="https://github.com/agcodin/kvstore-wal" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/agcodin/kvstore-wal/blob/main/docs/writeup.md" target="_blank" rel="noopener">Read the writeup ↗</a></div>
     </article>
 
-    <article class="card feature" data-cat="systems">
-      <span class="status">C++20 · OPEN PULL REQUEST</span>
-      <h3>AnyPS5 AVX2 Lowering</h3>
-      <p>AnyPS5 is an open source tool that ports PS5 executables to Linux and Windows. I added a relinker pass that rewrites the AVX2 variable shifts (VPSLLVD, VPSLLVQ, VPSRLVD, VPSRLVQ and VPSRAVD) into scalar code, so a host with AVX but no AVX2 can still run them. The stub spills the vectors to a frame below the red zone, shifts each element, and keeps the saturating behaviour that the scalar shifts lack. It restores every register and the flags afterward. The pull request is open upstream and has not been merged.</p>
-      <div class="stats"><div><b>473</b><small>lines added across 6 files</small></div><div><b>843/843</b><small>tests pass on arm64 and under Rosetta 2</small></div></div>
-      <div class="tags"><span>C++20</span><span>x86-64</span><span>AVX2</span><span>Binary rewriting</span><span>CMake</span></div>
-      <div class="links"><a href="https://github.com/boykopovar/AnyPS5/pull/20917" target="_blank" rel="noopener">Pull request ↗</a></div>
+    <article class="card" data-cat="apple ai">
+      <span class="status live">macOS APP · FREE DOWNLOAD</span>
+      <h3>Notchwise</h3>
+      <p>Turns the MacBook notch into an AI assistant. Hover or hit a hotkey and ask about whatever is on screen, drop in files or a screenshot region, or just talk. It runs local models through Ollama or cloud providers, and redacts sensitive text before anything leaves your Mac. Between questions, the notch doubles as a live panel: now-playing music with a glow that pulses to the beat (detected from the bass in real time), timers, calendar and system stats.</p>
+      <div class="tags"><span>Swift</span><span>SwiftUI</span><span>Ollama</span><span>Speech</span><span>Screen capture</span><span>Sparkle updates</span></div>
+      <div class="links"><a href="https://agcodin.github.io/notchwise/" target="_blank" rel="noopener">Download on the website ↗</a><a href="https://github.com/agcodin/notchwise" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
-    <article class="card feature" data-cat="systems">
-      <span class="status">BUG REPORT · FILED WITH APPLE</span>
-      <h3>Rosetta 2 Shift Bug</h3>
-      <p>While writing a hardware oracle for the AnyPS5 work, I found that Rosetta 2 translates the AVX2 instructions VPSLLVQ and VPSRLVQ wrongly. It decides saturation from the low 32 bits of each 64-bit shift count, so a count that should give zero performs a small shift instead. Nothing faults, and the program just continues with a wrong value. I reduced it to about forty lines of C, wrote it up, and filed it with Apple as FB25600143.</p>
-      <div class="stats"><div><b>8 of 22</b><small>64-bit probe cases wrong</small></div><div><b>0 of 15</b><small>32-bit cases wrong</small></div></div>
-      <div class="tags"><span>Rosetta 2</span><span>x86-64</span><span>AVX2</span><span>Intel SDM</span><span>C</span></div>
-      <div class="links"><a href="https://github.com/agcodin/rosetta-avx2-variable-shift" target="_blank" rel="noopener">Writeup and probe ↗</a><a href="https://github.com/boykopovar/AnyPS5/pull/20917" target="_blank" rel="noopener">Where I hit it ↗</a></div>
-    </article>
-
-    <article class="card feature" data-cat="systems ai web">
-      <span class="status">TYPESCRIPT · LOCAL-FIRST WRITING CHECKER</span>
-      <h3>Lucid</h3>
-      <p>A writing checker in the style of Grammarly that runs entirely on your machine and avoids the typing lag of browser extensions. It splits the document into paragraph blocks and re-lints only the block you edit, draws underlines with the CSS Custom Highlight API instead of DOM overlays, and loads the 20&nbsp;MB Harper WebAssembly engine once per browser. Spelling, grammar, clarity and tone checks never touch the network. Only the optional sentence rewrites call Claude, and only when you ask. The browser extension has not yet been tested in a real browser.</p>
-      <div class="stats"><div><b>2.4&nbsp;ms</b><small>main-thread work per keystroke at p95</small></div><div><b>313 → 1.5&nbsp;ms</b><small>grammar pass per edit, 116k characters</small></div><div><b>65 → 1.1&nbsp;ms</b><small>repaint of 3,200 underlines</small></div></div>
-      <div class="tags"><span>TypeScript</span><span>WebAssembly</span><span>Web Workers</span><span>Chrome MV3</span><span>Claude API</span></div>
-      <div class="links"><a href="https://github.com/agcodin/lucid" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </article>
-
-    <article class="card feature" data-cat="systems ai">
-      <span class="status">PYTHON · 6-DOF GUIDANCE</span>
-      <h3>Starship Catch</h3>
-      <p>A six-degree-of-freedom simulation of a Super Heavy booster flying back to the launch site and being caught by the tower, plus Starship's entry, belly flop and landing. Nothing in the trajectory is scripted. Convex powered-descent guidance solves for the thrust it wants, using lossless convexification so the real non-convex throttle limits still hold, and the vehicle only ever sees what a navigation filter hands it, through actuators that lag, in air that moves. There is a live browser viewer with six cameras and a Blender renderer that builds the scene procedurally from a flight log.</p>
-      <div class="tags"><span>Python</span><span>Convex optimization</span><span>SOCP</span><span>Navigation filters</span><span>three.js</span><span>Blender</span></div>
-      <div class="links"><a href="https://github.com/agcodin/starship-catch" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </article>
-
-    <article class="card feature" data-cat="ai">
+    <article class="card" data-cat="ai">
       <span class="status live">LIVE IN YOUR BROWSER</span>
       <h3>RB21 Self-Learning Driver</h3>
       <p>A neural driver that teaches itself to put a 2025-spec Red Bull RB21 round Monza, Spa and the Circuit of the Americas — rebuilt to scale with real elevation — and you watch the car on track while it learns. Instead of a steering output, it picks one of seven typed braking and throttle decisions and predicts how confident it is that the choice will work out; that prediction is graded against what actually happened three-quarters of a second later. Training is evolution strategies over a 2,649-parameter network, and the fix that unlocked it was making a crash forfeit the distance the car could still have covered, which turned surviving a braking zone into something worth doing.</p>
@@ -272,7 +264,33 @@ footer .soc svg{width:20px;height:20px}
       <div class="links"><a href="https://agcodin.github.io/f1-self-driving/" target="_blank" rel="noopener">Watch it drive ↗</a><a href="https://github.com/agcodin/f1-self-driving" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
-    <article class="card feature" data-cat="ai">
+    <article class="card" data-cat="systems ai web">
+      <span class="status">TYPESCRIPT · LOCAL-FIRST WRITING CHECKER</span>
+      <h3>Lucid</h3>
+      <p>A writing checker in the style of Grammarly that runs entirely on your machine and avoids the typing lag of browser extensions. It splits the document into paragraph blocks and re-lints only the block you edit, draws underlines with the CSS Custom Highlight API instead of DOM overlays, and loads the 20&nbsp;MB Harper WebAssembly engine once per browser. Spelling, grammar, clarity and tone checks never touch the network. Only the optional sentence rewrites call Claude, and only when you ask. The browser extension has not yet been tested in a real browser.</p>
+      <div class="stats"><div><b>2.4&nbsp;ms</b><small>main-thread work per keystroke at p95</small></div><div><b>313 → 1.5&nbsp;ms</b><small>grammar pass per edit, 116k characters</small></div><div><b>65 → 1.1&nbsp;ms</b><small>repaint of 3,200 underlines</small></div></div>
+      <div class="tags"><span>TypeScript</span><span>WebAssembly</span><span>Web Workers</span><span>Chrome MV3</span><span>Claude API</span></div>
+      <div class="links"><a href="https://github.com/agcodin/lucid" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+
+    <article class="card" data-cat="systems">
+      <span class="status">C++20 · SIMULATED FLIGHT SOFTWARE</span>
+      <h3>Flight Telemetry</h3>
+      <p>A simulated rocket sends IMU, barometer and GPS packets over a lossy link, and this C++20 receiver parses the byte stream, estimates altitude and vertical velocity with a Kalman filter, and drives a flight-mode state machine from preflight through landing. The parser resyncs after garbage, bad CRCs, truncation, duplicates and reordering. Noise parameters are fitted from simulated flights with a Python script. Everything runs on a simulator, with no real hardware or flight data.</p>
+      <div class="stats"><div><b>67</b><small>test cases, also run under ASan + UBSan</small></div><div><b>100,000</b><small>fuzzed inputs with no crash</small></div><div><b>0.208&nbsp;m</b><small>altitude RMSE on 40 unseen harsh-link flights</small></div></div>
+      <div class="tags"><span>C++20</span><span>Kalman filter</span><span>State machine</span><span>Fuzzing</span><span>CI</span></div>
+      <div class="links"><a href="https://github.com/agcodin/flight-telemetry" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+
+    <article class="card" data-cat="web">
+      <span class="status">BROWSER FLIGHT SIMULATOR</span>
+      <h3>FlightSim</h3>
+      <p>A flight simulator that runs in a browser tab. JSBSim handles the physics as WebAssembly at a fixed 120 Hz and CesiumJS draws the globe with real terrain and satellite imagery, so you can fly a 777-300ER, a 737-800, an A320 or a Cessna 172 out of any runway or gate in the world. Each aircraft has a working 3D flight deck whose yoke, pedals, throttles and levers move with the controls, and the airliner displays are drawn live from the flight model. Airport lighting, taxiway signs and 3D buildings are generated from OpenStreetMap and Overture data, with real heights where they exist.</p>
+      <div class="tags"><span>TypeScript</span><span>JSBSim</span><span>WebAssembly</span><span>CesiumJS</span><span>WebGL shaders</span></div>
+      <div class="links"><a href="https://github.com/agcodin/flightsim" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+
+    <article class="card" data-cat="ai">
       <span class="status">PYTHON · ON-DEVICE ML</span>
       <h3>ChessLM</h3>
       <p>A small language model taught to play chess, trained entirely on a MacBook. I fine-tuned Qwen2.5-1.5B with LoRA on Apple Silicon (MLX) so one model both proposes moves and evaluates positions, then plays through an AlphaZero-style PUCT search that can never make an illegal move. It learns from its own games through expert iteration, and a retrieval-augmented coach explains each move using the Lichess opening database and vector search over chess principles. You can play it on a web board.</p>
@@ -281,38 +299,40 @@ footer .soc svg{width:20px;height:20px}
       <div class="links"><a href="https://agcodin.github.io/chesslm/" target="_blank" rel="noopener">View project site ↗</a><a href="https://github.com/agcodin/chesslm" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
-    <article class="card feature" data-cat="ai">
+    <article class="card" data-cat="ai">
       <span class="status">REINFORCEMENT LEARNING</span>
       <h3>PolyTrack Driver</h3>
       <p>A reinforcement learning agent that drives the racing game PolyTrack against the game's own physics, not a copy of it. The shipped WebAssembly module runs headless in Node through its C ABI, so the agent trains on the same 1 kHz simulation, the same car and the same five buttons a human gets, which leaves no gap between training and the real game. Every lap it claims is replayed through PolyTrack's own anti-cheat checker, and a lap deliberately claimed 50 ms fast gets rejected.</p>
-      <div class="stats"><div><b>74%</b><small>finish rate on 100 unseen track layouts</small></div><div><b>13.25&nbsp;s</b><small>mean lap, against 13.74 s for a single-track policy</small></div><div><b>120M</b><small>training steps on procedurally generated tracks</small></div></div>
+      <div class="stats"><div><b>71%</b><small>finish rate on 100 unseen track layouts</small></div><div><b>18%</b><small>for a policy trained on one track</small></div><div><b>120M</b><small>training steps on procedurally generated tracks</small></div></div>
       <div class="tags"><span>Python</span><span>PPO</span><span>WebAssembly</span><span>Node</span></div>
     </article>
 
-    <article class="card feature" data-cat="apple ai">
-      <span class="status live">macOS APP · FREE DOWNLOAD</span>
-      <h3>Notchwise</h3>
-      <p>Turns the MacBook notch into an AI assistant. Hover or hit a hotkey and ask about whatever is on screen, drop in files or a screenshot region, or just talk. It runs local models through Ollama or cloud providers, and redacts sensitive text before anything leaves your Mac. Between questions, the notch doubles as a live panel: now-playing music with a glow that pulses to the beat (detected from the bass in real time), timers, calendar and system stats.</p>
-      <div class="tags"><span>Swift</span><span>SwiftUI</span><span>Ollama</span><span>Speech</span><span>Screen capture</span><span>Sparkle updates</span></div>
-      <div class="links"><a href="https://agcodin.github.io/notchwise/" target="_blank" rel="noopener">Download on the website ↗</a><a href="https://github.com/agcodin/notchwise" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <article class="card" data-cat="systems">
+      <span class="status">C++20 · OPEN PULL REQUEST</span>
+      <h3>AnyPS5 AVX2 Lowering</h3>
+      <p>AnyPS5 is an open source tool that ports PS5 executables to Linux and Windows. I added a relinker pass that rewrites the AVX2 variable shifts (VPSLLVD, VPSLLVQ, VPSRLVD, VPSRLVQ and VPSRAVD) into scalar code, so a host with AVX but no AVX2 can still run them. The stub spills the vectors to a frame below the red zone, shifts each element, and keeps the saturating behaviour that the scalar shifts lack. It restores every register and the flags afterward. The pull request is open upstream and has not been merged.</p>
+      <div class="stats"><div><b>473</b><small>lines added across 6 files</small></div><div><b>843/843</b><small>tests pass on arm64 and under Rosetta 2</small></div></div>
+      <div class="tags"><span>C++20</span><span>x86-64</span><span>AVX2</span><span>Binary rewriting</span><span>CMake</span></div>
+      <div class="links"><a href="https://github.com/boykopovar/AnyPS5/pull/20917" target="_blank" rel="noopener">Pull request ↗</a></div>
     </article>
 
-    <article class="card feature" data-cat="web">
-      <span class="status">BROWSER FLIGHT SIMULATOR</span>
-      <h3>FlightSim</h3>
-      <p>A flight simulator that runs in a browser tab. JSBSim handles the physics as WebAssembly at a fixed 120 Hz and CesiumJS draws the globe with real terrain and satellite imagery, so you can fly a 777-300ER, a 737-800, an A320 or a Cessna 172 out of any runway or gate in the world. Each aircraft has a working 3D flight deck whose yoke, pedals, throttles and levers move with the controls, and the airliner displays are drawn live from the flight model. Airport lighting, taxiway signs and 3D buildings are generated from OpenStreetMap and Overture data, with real heights where they exist.</p>
-      <div class="tags"><span>TypeScript</span><span>JSBSim</span><span>WebAssembly</span><span>CesiumJS</span><span>WebGL shaders</span></div>
-      <div class="links"><a href="https://github.com/agcodin/flightsim" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <article class="card" data-cat="systems">
+      <span class="status">BUG REPORT · FILED WITH APPLE</span>
+      <h3>Rosetta 2 Shift Bug</h3>
+      <p>While writing a hardware oracle for the AnyPS5 work, I found that Rosetta 2 translates the AVX2 instructions VPSLLVQ and VPSRLVQ wrongly. It decides saturation from the low 32 bits of each 64-bit shift count, so a count that should give zero performs a small shift instead. Nothing faults, and the program just continues with a wrong value. I reduced it to about forty lines of C, wrote it up, and filed it with Apple as FB25600143.</p>
+      <div class="stats"><div><b>8 of 22</b><small>64-bit probe cases wrong</small></div><div><b>0 of 15</b><small>32-bit cases wrong</small></div></div>
+      <div class="tags"><span>Rosetta 2</span><span>x86-64</span><span>AVX2</span><span>Intel SDM</span><span>C</span></div>
+      <div class="links"><a href="https://github.com/agcodin/rosetta-avx2-variable-shift" target="_blank" rel="noopener">Writeup and probe ↗</a><a href="https://github.com/boykopovar/AnyPS5/pull/20917" target="_blank" rel="noopener">Where I hit it ↗</a></div>
     </article>
 
-    <article class="card feature" data-cat="web">
+    <article class="card" data-cat="web">
       <span class="status">GAME · LAN MULTIPLAYER</span>
       <h3>Infinite Descent</h3>
       <p>A pen-and-ink first-person shooter set on maps that repeat forever, so each one is an optical illusion you can walk around inside. Every staircase in the first map goes down a floor and arrives back where it started, and the Penrose map sends four flights up around a square and returns you to your own footprints. There are 24 maps, 50 guns across five families, saved loadouts, a pixel skin editor and seven enemy types with a boss every fifth wave. One laptop hosts a party for up to 8 players over the local network.</p>
       <div class="tags"><span>JavaScript</span><span>WebGL</span><span>Portal rendering</span><span>Multiplayer netcode</span></div>
     </article>
 
-    <article class="card feature" data-cat="quant">
+    <article class="card" data-cat="quant">
       <span class="status">PRIVATE · BACKTESTED</span>
       <h3>Polymarket Consensus Bot</h3>
       <p>Scores the top 200 Polymarket traders on win rate, profit factor and drawdown, and enters when enough qualified traders converge on a market — filtered by category, price range and freshness. Exits when that group starts selling. Two-year backtest: 125.8% simulated return, 53.1% win rate, Sharpe 1.4. Ships with a simulation dashboard and per-signal audit logs.</p>
@@ -409,6 +429,11 @@ function render(){
   document.getElementById("spr").textContent=r(a-b).toFixed(2);
   document.getElementById("px").textContent="mid "+((a+b)/2).toFixed(3);
 }
+// Clips play only while on screen, and never when the visitor prefers less motion.
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.35});
+  document.querySelectorAll("video[data-auto]").forEach(v=>seen.observe(v));
+}else document.querySelectorAll("video[data-auto]").forEach(v=>v.controls=true);
 seed();render();
 document.getElementById("buy").onclick=()=>market("buy",40);
 document.getElementById("sell").onclick=()=>market("sell",40);
