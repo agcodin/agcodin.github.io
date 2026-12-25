@@ -221,8 +221,8 @@ footer .soc svg{width:20px;height:20px}
     <article class="card" data-cat="systems">
       <span class="status">RUST · STORAGE ENGINE</span>
       <h3>kvstore-wal</h3>
-      <p>A small durable key-value store in Rust. An ordered in-memory index sits over an append-only write-ahead log with length-prefixed, CRC-32 checked records, and recovery stops cleanly at a torn or corrupt record. A soak harness runs the store on a simulated disk with partial writes and power loss. It found a failed write that quietly discarded the acknowledged writes after it, and the writeup explains the bug and the fix.</p>
-      <div class="stats"><div><b>7,566</b><small>of 10,000 soak seeds failed before the fix</small></div><div><b>0</b><small>failures in 200,000 seeds after it</small></div><div><b>154&nbsp;ns</b><small>get with 100k keys, Apple M5 Pro</small></div></div>
+      <p>A small durable key-value store in Rust. An ordered in-memory index sits over an append-only write-ahead log with length-prefixed, CRC-32 checked records, and damage in the middle of the log is reported when it is opened. A soak test runs the store on a simulated disk that loses power at any call, reorders unsynced writes and fails fsyncs. It exposed five bugs, one of which lost acknowledged writes without any crash, and the writeup explains the causes and the fixes.</p>
+      <div class="stats"><div><b>5</b><small>durability bugs found by the soak test and fixed</small></div><div><b>0</b><small>failures in 200,000 seeds on the fixed code</small></div><div><b>3.09&nbsp;ms</b><small>put with an fsync per write, Apple M5 Pro</small></div></div>
       <div class="tags"><span>Rust</span><span>Write-ahead log</span><span>Crash testing</span><span>Property tests</span><span>TCP server</span></div>
       <div class="links"><a href="https://github.com/agcodin/kvstore-wal" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/agcodin/kvstore-wal/blob/main/docs/writeup.md" target="_blank" rel="noopener">Read the writeup ↗</a></div>
     </article>
@@ -266,11 +266,12 @@ footer .soc svg{width:20px;height:20px}
     </article>
 
     <article class="card" data-cat="web">
+      <a class="media" href="https://agcodin.github.io/flightsim/" target="_blank" rel="noopener"><img src="media/flightsim.jpg" alt="A Boeing 737-800 on an automatic approach to runway 28R at San Francisco" loading="lazy"></a>
       <span class="status">BROWSER FLIGHT SIMULATOR</span>
       <h3>FlightSim</h3>
-      <p>A flight simulator that runs in a browser tab. JSBSim handles the physics as WebAssembly at a fixed 120 Hz and CesiumJS draws the globe with real terrain and satellite imagery, so you can fly a 777-300ER, a 737-800, an A320 or a Cessna 172 out of any runway or gate in the world. Each aircraft has a working 3D flight deck whose yoke, pedals, throttles and levers move with the controls, and the airliner displays are drawn live from the flight model. Airport lighting, taxiway signs and 3D buildings are generated from OpenStreetMap and Overture data, with real heights where they exist.</p>
+      <p>A flight simulator that runs in a browser tab. JSBSim handles the physics as WebAssembly at a fixed 120 Hz and CesiumJS draws the globe with real terrain and open aerial and satellite imagery, so you can fly a 777-300ER, a 737-800, an A320 or a Cessna 172 out of any runway or gate in the world. Each aircraft has a working 3D flight deck whose yoke, pedals, throttles and levers move with the controls, and the airliner displays are drawn live from the flight model. Airport lighting, taxiway signs and 3D buildings are generated from OpenStreetMap and Overture data, with real heights where they exist.</p>
       <div class="tags"><span>TypeScript</span><span>JSBSim</span><span>WebAssembly</span><span>CesiumJS</span><span>WebGL shaders</span></div>
-      <div class="links"><a href="https://github.com/agcodin/flightsim" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div class="links"><a href="https://agcodin.github.io/flightsim/" target="_blank" rel="noopener">Fly it ↗</a><a href="https://github.com/agcodin/flightsim" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
     <article class="card" data-cat="ai">
