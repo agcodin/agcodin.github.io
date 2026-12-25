@@ -48,21 +48,6 @@ h2{font:800 36px/1.1 var(--display);letter-spacing:-.02em;margin:0;text-wrap:bal
 section{padding-block:48px}
 .shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .shead p{color:var(--muted);margin:0}
-/* order book */
-.card .book{max-width:420px;margin-block:6px}
-.book{position:relative;background:#ffffffd9;border-radius:24px;padding:20px;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;box-shadow:0 20px 50px #B7A6FF40}
-.book::before{content:"";position:absolute;inset:-18px -14px auto auto;width:120px;height:120px;border-radius:42% 58% 55% 45%/50% 40% 60% 50%;background:radial-gradient(circle at 30% 30%,var(--lav),var(--peach) 70%);z-index:-1}
-.book-top{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:10px;gap:8px;flex-wrap:wrap;font-family:var(--body);font-weight:600}
-.lvl{display:grid;grid-template-columns:1fr 1fr;position:relative;padding:2px 8px;border-radius:6px;overflow:hidden}
-.lvl span:last-child{text-align:right}
-.lvl i{position:absolute;inset:0 0 0 auto;opacity:.15;border-radius:6px}
-.lvl.a{color:var(--ask)} .lvl.a i{background:var(--ask)}
-.lvl.b{color:var(--bid)} .lvl.b i{background:var(--bid)}
-.spread{margin:6px 0;padding:5px 8px;color:var(--muted);display:flex;justify-content:space-between;background:var(--chip);border-radius:8px}
-.tape{margin-top:10px;color:var(--muted);height:40px;overflow:hidden;font-size:12px}
-.book-btns{display:flex;gap:8px;margin-top:12px}
-.book-btns button{flex:1;font:600 13px var(--body);padding:9px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer}
-.book-btns button+button{background:var(--chip);color:var(--ink)}
 /* experience */
 .job{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:24px;background:var(--panel);border-radius:22px;margin-bottom:12px}
 .job h3{font:800 22px/1.3 var(--display);margin:0}
@@ -79,6 +64,7 @@ section{padding-block:48px}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #231F3A14}
 .card.feature{grid-column:1/-1}
 .media{display:block;margin:-24px -24px 6px;border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:16/9;background:var(--ink)}
+.media img{object-position:top}
 .media img,.media video{display:block;width:100%;height:100%;object-fit:cover}
 .card h3{font:800 23px/1.2 var(--display);margin:0}
 .card p{margin:0}
@@ -215,19 +201,12 @@ footer .soc svg{width:20px;height:20px}
     </article>
 
     <article class="card feature" data-cat="quant">
-      <span class="status">LIVE DEMO BELOW · RUNS IN YOUR BROWSER</span>
+      <a class="media" href="https://agcodin.github.io/lob-rl-market-maker/" target="_blank" rel="noopener"><img src="media/order-book.jpg" alt="The order book demo with a depth ladder, an order ticket, queue positions and a trade tape" loading="lazy"></a>
+      <span class="status live">C++20 · LIVE IN YOUR BROWSER</span>
       <h3>Limit Order Book Engine &amp; RL Market Makers</h3>
-      <p>A zero-heap-allocation C++20 matching engine (3.9 to 5.9&nbsp;ns median per operation) using a pre-allocated object pool, intrusive price levels and a direct-indexed price map, bound to Python with pybind11 over zero-copy NumPy buffers. PPO agents trained through self-play against Hawkes-clustered order flow and informed traders beat the Avellaneda–Stoikov strategy in an adverse-selection regime where it lost money. A GRU estimator recovers the hidden fair value from order flow and feeds the policy directly. The engine is covered by 36 C++ test cases and 50 Python tests, runs clean under AddressSanitizer and UndefinedBehaviorSanitizer, and builds in CI.</p>
-      <div class="book" aria-label="Interactive limit order book demo">
-    <div class="book-top"><span>LOB · SIM</span><span id="px">mid —</span></div>
-    <div id="asks"></div>
-    <div class="spread"><span>spread</span><span id="spr">—</span></div>
-    <div id="bids"></div>
-    <div class="book-btns"><button id="buy">Market buy 40</button><button id="sell">Market sell 40</button></div>
-    <div class="tape" id="tape">Price-time priority matching, running in your browser.</div>
-      </div>
+      <p>A zero-heap-allocation C++20 matching engine (3.9 to 5.9&nbsp;ns median per operation) using a pre-allocated object pool, intrusive price levels and a direct-indexed price map, bound to Python with pybind11 over zero-copy NumPy buffers. PPO agents trained through self-play against Hawkes-clustered order flow and informed traders beat the Avellaneda–Stoikov strategy in an adverse-selection regime where it lost money. A GRU estimator recovers the hidden fair value from order flow and feeds the policy directly. The engine is covered by 36 C++ test cases and 50 Python tests, runs clean under AddressSanitizer and UndefinedBehaviorSanitizer, and builds in CI. The live page runs the same engine as WebAssembly, so you can place orders and watch your place in the queue.</p>
       <div class="tags"><span>C++20</span><span>pybind11</span><span>PyTorch</span><span>PPO</span><span>GRU</span></div>
-      <div class="links"><a href="https://github.com/agcodin/lob-rl-market-maker" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div class="links"><a href="https://agcodin.github.io/lob-rl-market-maker/" target="_blank" rel="noopener">Trade against it ↗</a><a href="https://github.com/agcodin/lob-rl-market-maker" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
     <article class="card" data-cat="systems ai">
@@ -256,30 +235,33 @@ footer .soc svg{width:20px;height:20px}
     </article>
 
     <article class="card" data-cat="ai">
+      <a class="media" href="https://agcodin.github.io/f1-self-driving/" target="_blank" rel="noopener"><img src="media/f1.jpg" alt="Top-down view of the car in the first chicane at Monza with its speed and pedal decisions" loading="lazy"></a>
       <span class="status live">LIVE IN YOUR BROWSER</span>
-      <h3>RB21 Self-Learning Driver</h3>
-      <p>A neural driver that teaches itself to put a 2025-spec Red Bull RB21 round Monza, Spa and the Circuit of the Americas — rebuilt to scale with real elevation — and you watch the car on track while it learns. Instead of a steering output, it picks one of seven typed braking and throttle decisions and predicts how confident it is that the choice will work out; that prediction is graded against what actually happened three-quarters of a second later. Training is evolution strategies over a 2,649-parameter network, and the fix that unlocked it was making a crash forfeit the distance the car could still have covered, which turned surviving a braking zone into something worth doing.</p>
-      <div class="stats"><div><b>1:26.275</b><small>Monza, 9.5% off the physics limit</small></div><div><b>7</b><small>circuits driven by one set of weights</small></div><div><b>1:42.3</b><small>Suzuka, a circuit it never trained on</small></div></div>
+      <h3>Self-Learning F1 Driver</h3>
+      <p>A small neural network taught itself to drive a simulated 2025 Formula 1 car round real circuits, rebuilt to scale with their elevation, and you can watch it drive. At each step it picks one of seven braking and throttle decisions. It trains with evolution strategies over 2,649 parameters. Making a crash forfeit the distance the car could still have covered is what finally taught it to brake. It also finishes 39% of laps at Suzuka, a circuit it never trained on. This is an independent project with no link to Formula 1 or any team.</p>
+      <div class="stats"><div><b>1:26.1</b><small>typical Monza lap, 9.3% off the physics limit</small></div><div><b>5</b><small>training circuits lapped with one set of weights</small></div><div><b>2,649</b><small>parameters</small></div></div>
       <div class="tags"><span>JavaScript</span><span>Evolution strategies</span><span>Vehicle physics</span><span>Web Workers</span></div>
       <div class="links"><a href="https://agcodin.github.io/f1-self-driving/" target="_blank" rel="noopener">Watch it drive ↗</a><a href="https://github.com/agcodin/f1-self-driving" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
     <article class="card" data-cat="systems ai web">
-      <span class="status">TYPESCRIPT · LOCAL-FIRST WRITING CHECKER</span>
+      <a class="media" href="https://agcodin.github.io/lucid/" target="_blank" rel="noopener"><img src="media/lucid.jpg" alt="The Lucid editor with underlined mistakes and a list of suggestions" loading="lazy"></a>
+      <span class="status live">LIVE IN YOUR BROWSER</span>
       <h3>Lucid</h3>
-      <p>A writing checker in the style of Grammarly that runs entirely on your machine and avoids the typing lag of browser extensions. It splits the document into paragraph blocks and re-lints only the block you edit, draws underlines with the CSS Custom Highlight API instead of DOM overlays, and loads the 20&nbsp;MB Harper WebAssembly engine once per browser. Spelling, grammar, clarity and tone checks never touch the network. Only the optional sentence rewrites call Claude, and only when you ask. The browser extension has not yet been tested in a real browser.</p>
+      <p>A writing checker in the style of Grammarly that runs entirely on your machine and avoids the typing lag of browser extensions. It splits the document into paragraph blocks and re-lints only the block you edit, draws underlines with the CSS Custom Highlight API instead of DOM overlays, and loads the 20&nbsp;MB Harper WebAssembly engine once per browser. Spelling, grammar, clarity and tone checks never touch the network. Only the optional sentence rewrites call Claude, and only when you ask. End-to-end tests load the extension into real Chrome, then click and type as a person would.</p>
       <div class="stats"><div><b>2.4&nbsp;ms</b><small>main-thread work per keystroke at p95</small></div><div><b>313 → 1.5&nbsp;ms</b><small>grammar pass per edit, 116k characters</small></div><div><b>65 → 1.1&nbsp;ms</b><small>repaint of 3,200 underlines</small></div></div>
       <div class="tags"><span>TypeScript</span><span>WebAssembly</span><span>Web Workers</span><span>Chrome MV3</span><span>Claude API</span></div>
-      <div class="links"><a href="https://github.com/agcodin/lucid" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div class="links"><a href="https://agcodin.github.io/lucid/" target="_blank" rel="noopener">Try it ↗</a><a href="https://github.com/agcodin/lucid" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
     <article class="card" data-cat="systems">
-      <span class="status">C++20 · SIMULATED FLIGHT SOFTWARE</span>
+      <a class="media" href="https://agcodin.github.io/flight-telemetry/" target="_blank" rel="noopener"><img src="media/flight-telemetry.jpg" alt="Ground station page plotting altitude and velocity estimates against the simulated truth" loading="lazy"></a>
+      <span class="status live">C++20 · LIVE IN YOUR BROWSER</span>
       <h3>Flight Telemetry</h3>
-      <p>A simulated rocket sends IMU, barometer and GPS packets over a lossy link, and this C++20 receiver parses the byte stream, estimates altitude and vertical velocity with a Kalman filter, and drives a flight-mode state machine from preflight through landing. The parser resyncs after garbage, bad CRCs, truncation, duplicates and reordering. Noise parameters are fitted from simulated flights with a Python script. Everything runs on a simulator, with no real hardware or flight data.</p>
+      <p>A simulated rocket sends IMU, barometer and GPS packets over a lossy link, and this C++20 receiver parses the byte stream, estimates altitude and vertical velocity with a Kalman filter, and drives a flight-mode state machine from preflight through landing. The parser resyncs after garbage, bad CRCs, truncation, duplicates and reordering. Noise parameters are fitted from simulated flights with a Python script. The live page runs the same C++ as WebAssembly and lets you damage the radio link in flight. Everything is simulated, with no real hardware or flight data.</p>
       <div class="stats"><div><b>67</b><small>test cases, also run under ASan + UBSan</small></div><div><b>100,000</b><small>fuzzed inputs with no crash</small></div><div><b>0.208&nbsp;m</b><small>altitude RMSE on 40 unseen harsh-link flights</small></div></div>
       <div class="tags"><span>C++20</span><span>Kalman filter</span><span>State machine</span><span>Fuzzing</span><span>CI</span></div>
-      <div class="links"><a href="https://github.com/agcodin/flight-telemetry" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div class="links"><a href="https://agcodin.github.io/flight-telemetry/" target="_blank" rel="noopener">Fly it ↗</a><a href="https://github.com/agcodin/flight-telemetry" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
 
     <article class="card" data-cat="web">
@@ -405,43 +387,11 @@ const nav=document.querySelector("nav"),menu=nav.querySelector(".menu");
 const setMenu=o=>{nav.classList.toggle("open",o);menu.setAttribute("aria-expanded",o)};
 menu.onclick=()=>setMenu(!nav.classList.contains("open"));
 nav.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
-// Toy price-time-priority book: resting liquidity per tick, market orders sweep levels.
-const book={asks:new Map(),bids:new Map()};let mid=100.00;const tick=.01;
-const r=n=>Math.round(n*100)/100;
-function seed(){for(let i=1;i<=6;i++){book.asks.set(r(mid+i*tick),20+Math.floor(Math.random()*80));book.bids.set(r(mid-i*tick),20+Math.floor(Math.random()*80));}}
-function best(side){const k=[...book[side].keys()];return side==="asks"?Math.min(...k):Math.max(...k);}
-function refill(){
-  while(book.asks.size<6){const p=r((book.asks.size?Math.max(...book.asks.keys()):best("bids"))+tick);book.asks.set(p,20+Math.floor(Math.random()*80));}
-  while(book.bids.size<6){const p=r((book.bids.size?Math.min(...book.bids.keys()):best("asks"))-tick);book.bids.set(p,20+Math.floor(Math.random()*80));}
-}
-function market(side,qty){
-  const book_side=side==="buy"?"asks":"bids";const fills=[];
-  while(qty>0&&book[book_side].size){const p=best(book_side);const q=book[book_side].get(p);const f=Math.min(q,qty);fills.push(f+"@"+p.toFixed(2));qty-=f;q-f?book[book_side].set(p,q-f):book[book_side].delete(p);}
-  refill();log(side.toUpperCase()+" "+fills.join(" "));render();
-}
-function log(t){const el=document.getElementById("tape");el.textContent=t+"\n"+el.textContent.split("\n")[0];}
-function render(){
-  const max=Math.max(...book.asks.values(),...book.bids.values());
-  const row=(p,q,c)=>`<div class="lvl ${c}"><i style="width:${q/max*100}%"></i><span>${p.toFixed(2)}</span><span>${q}</span></div>`;
-  document.getElementById("asks").innerHTML=[...book.asks].sort((a,b)=>b[0]-a[0]).slice(-6).map(([p,q])=>row(p,q,"a")).join("");
-  document.getElementById("bids").innerHTML=[...book.bids].sort((a,b)=>b[0]-a[0]).slice(0,6).map(([p,q])=>row(p,q,"b")).join("");
-  const a=best("asks"),b=best("bids");
-  document.getElementById("spr").textContent=r(a-b).toFixed(2);
-  document.getElementById("px").textContent="mid "+((a+b)/2).toFixed(3);
-}
 // Clips play only while on screen, and never when the visitor prefers less motion.
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
   const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.35});
   document.querySelectorAll("video[data-auto]").forEach(v=>seen.observe(v));
 }else document.querySelectorAll("video[data-auto]").forEach(v=>v.controls=true);
-seed();render();
-document.getElementById("buy").onclick=()=>market("buy",40);
-document.getElementById("sell").onclick=()=>market("sell",40);
-// Ambient limit-order flow so the book looks alive.
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{
-  const side=Math.random()<.5?"asks":"bids";const keys=[...book[side].keys()];const p=keys[Math.floor(Math.random()*keys.length)];
-  book[side].set(p,Math.max(1,book[side].get(p)+Math.floor(Math.random()*21)-8));render();
-},900);
 
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
